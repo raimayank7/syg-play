@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-colorblind-82edbd176f', SHELL = ["/colorblind/assets/site.css?v=36eb89c45d", "/colorblind/assets/site.js?v=9977d20129", "/colorblind/icons/logo-light.webp", "/colorblind/icons/logo-dark.webp"];
+const CACHE = 'syg-m-colorblind-23cd7003ad', SHELL = ["/colorblind/assets/site.css?v=a92f723151", "/colorblind/assets/site.js?v=9977d20129", "/colorblind/icons/logo-light.webp", "/colorblind/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-colorblind-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

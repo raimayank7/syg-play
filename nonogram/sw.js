@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-nonogram-82edbd176f', SHELL = ["/nonogram/assets/site.css?v=36eb89c45d", "/nonogram/assets/site.js?v=9977d20129", "/nonogram/icons/logo-light.webp", "/nonogram/icons/logo-dark.webp"];
+const CACHE = 'syg-m-nonogram-23cd7003ad', SHELL = ["/nonogram/assets/site.css?v=a92f723151", "/nonogram/assets/site.js?v=9977d20129", "/nonogram/icons/logo-light.webp", "/nonogram/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-nonogram-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

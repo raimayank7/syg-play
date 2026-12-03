@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-cardrules-82edbd176f', SHELL = ["/cardrules/assets/site.css?v=36eb89c45d", "/cardrules/assets/site.js?v=9977d20129", "/cardrules/icons/logo-light.webp", "/cardrules/icons/logo-dark.webp"];
+const CACHE = 'syg-m-cardrules-23cd7003ad', SHELL = ["/cardrules/assets/site.css?v=a92f723151", "/cardrules/assets/site.js?v=9977d20129", "/cardrules/icons/logo-light.webp", "/cardrules/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-cardrules-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
